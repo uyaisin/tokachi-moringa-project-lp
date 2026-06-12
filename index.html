@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>十勝モリンガプロジェクト</title>
+    <meta
+      name="description"
+      content="モリンガ、モール温泉、十勝の自然で、人の健康と地球の健康を育てる十勝モリンガプロジェクトの1ページLP。"
+    />
+    <style>
+      :root {
+        --leaf: #1e7a42;
+        --leaf-dark: #0f3f2b;
+        --leaf-soft: #dff3df;
+        --mint: #f1fbf2;
+        --sky: #e8f6f9;
+        --sun: #f5b84b;
+        --amber: #b46b2d;
+        --coral: #df6f57;
+        --ink: #173329;
+        --muted: #5b6d65;
+        --line: rgba(23, 51, 41, 0.14);
+        --white: #ffffff;
+        --shadow: 0 18px 50px rgba(15, 63, 43, 0.16);
+        --radius: 8px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        font-family:
+          "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, system-ui,
+          sans-serif;
+        background: var(--mint);
+        line-height: 1.8;
+      }
+
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(255, 255, 255, 0.88);
+        backdrop-filter: blur(18px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav {
+        max-width: 1180px;
+        min-height: 72px;
+        margin: 0 auto;
+        padding: 0 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 22px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        letter-spacing: 0;
+        color: var(--leaf-dark);
+        white-space: nowrap;
+      }
+
+      .brand-mark {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background:
+          radial-gradient(circle at 65% 35%, #f7cf65 0 13%, transparent 14%),
+          linear-gradient(135deg, #2f9d58, #75c66d);
+        position: relative;
+        box-shadow: inset 0 -7px 14px rgba(15, 63, 43, 0.22);
+      }
+
+      .brand-mark::after {
+        content: "";
+        position: absolute;
+        width: 16px;
+        height: 22px;
+        border-radius: 100% 0 100% 0;
+        background: #efffe7;
+        transform: rotate(-34deg);
+        left: 10px;
+        top: 8px;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #315547;
+      }
+
+      .nav-links a {
+        padding: 10px 2px;
+      }
+
+      .nav-cta {
+        padding: 10px 15px;
+        border-radius: 999px;
+        color: var(--white);
+        background: var(--leaf);
+        box-shadow: 0 8px 18px rgba(30, 122, 66, 0.24);
+      }
+
+      .menu-toggle {
+        display: none;
+      }
+
+      .menu-button {
+        display: none;
+        width: 42px;
+        height: 42px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        align-items: center;
+        justify-content: center;
+        color: var(--leaf-dark);
+        background: var(--white);
+      }
+
+      .menu-button span,
+      .menu-button span::before,
+      .menu-button span::after {
+        display: block;
+        width: 18px;
+        height: 2px;
+        background: currentColor;
+        position: relative;
+      }
+
+      .menu-button span::before,
+      .menu-button span::after {
+        content: "";
+        position: absolute;
+        left: 0;
+      }
+
+      .menu-button span::before {
+        top: -6px;
+      }
+
+      .menu-button span::after {
+        top: 6px;
+      }
+
+      .hero {
+        min-height: calc(100vh - 72px);
+        position: relative;
+        display: grid;
+        align-items: end;
+        overflow: hidden;
+        isolation: isolate;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(
+            90deg,
+            rgba(6, 40, 26, 0.76) 0%,
+            rgba(12, 61, 35, 0.48) 42%,
+            rgba(12, 61, 35, 0.1) 100%
+          ),
+          linear-gradient(0deg, rgba(241, 251, 242, 0.92) 0%, transparent 24%);
+        z-index: -1;
+      }
+
+      .hero-image {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -2;
+      }
+
+      .hero-inner {
+        width: min(1180px, calc(100% - 44px));
+        margin: 0 auto;
+        padding: 96px 0 86px;
+      }
+
+      .hero-content {
+        max-width: 740px;
+        color: var(--white);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #f7fbe8;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 34px;
+        height: 2px;
+        background: var(--sun);
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        margin: 18px 0 18px;
+        font-size: clamp(42px, 7vw, 86px);
+        line-height: 1.08;
+        letter-spacing: 0;
+        text-wrap: balance;
+      }
+
+      .hero-lead {
+        max-width: 620px;
+        margin-bottom: 30px;
+        font-size: clamp(17px, 2vw, 22px);
+        color: rgba(255, 255, 255, 0.92);
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 12px 18px;
+        border-radius: 999px;
+        font-weight: 800;
+        border: 1px solid transparent;
+      }
+
+      .button.primary {
+        color: var(--leaf-dark);
+        background: #fbf7da;
+      }
+
+      .button.green {
+        color: var(--white);
+        background: var(--leaf);
+        box-shadow: 0 12px 26px rgba(30, 122, 66, 0.28);
+      }
+
+      .button.outline {
+        color: var(--white);
+        border-color: rgba(255, 255, 255, 0.6);
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      .button.dark-outline {
+        color: var(--leaf-dark);
+        border-color: rgba(15, 63, 43, 0.24);
+        background: var(--white);
+      }
+
+      .section {
+        padding: 92px 0;
+      }
+
+      .section.alt {
+        background: var(--white);
+      }
+
+      .section.sky {
+        background: linear-gradient(180deg, var(--sky), #f7fff8);
+      }
+
+      .section.warm {
+        background: linear-gradient(180deg, #fff8e7, #f4fbef);
+      }
+
+      .container {
+        width: min(1120px, calc(100% - 44px));
+        margin: 0 auto;
+      }
+
+      .section-head {
+        max-width: 760px;
+        margin-bottom: 38px;
+      }
+
+      .kicker {
+        color: var(--amber);
+        font-size: 13px;
+        font-weight: 900;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      h2 {
+        margin: 8px 0 16px;
+        font-size: clamp(30px, 4.6vw, 54px);
+        line-height: 1.22;
+        letter-spacing: 0;
+      }
+
+      .lead {
+        color: var(--muted);
+        font-size: 18px;
+      }
+
+      .split {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+        gap: 46px;
+        align-items: center;
+      }
+
+      .photo {
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+
+      .photo img {
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+      }
+
+      .message-band {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1px;
+        background: rgba(30, 122, 66, 0.18);
+        border: 1px solid rgba(30, 122, 66, 0.18);
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+
+      .message-band div {
+        min-height: 124px;
+        padding: 22px;
+        background: rgba(255, 255, 255, 0.78);
+      }
+
+      .message-band strong {
+        display: block;
+        color: var(--leaf-dark);
+        font-size: 18px;
+        line-height: 1.45;
+      }
+
+      .pill-grid,
+      .product-grid,
+      .report-grid,
+      .return-grid,
+      .faq-grid {
+        display: grid;
+        gap: 16px;
+      }
+
+      .pill-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .report-grid,
+      .return-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .faq-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .item,
+      .product,
+      .report,
+      .return,
+      .faq,
+      .form-panel {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: rgba(255, 255, 255, 0.88);
+      }
+
+      .item,
+      .product,
+      .report,
+      .return,
+      .faq {
+        padding: 24px;
+      }
+
+      .number {
+        display: inline-flex;
+        width: 42px;
+        height: 42px;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 16px;
+        border-radius: 50%;
+        color: var(--white);
+        background: var(--leaf);
+        font-weight: 900;
+      }
+
+      .item h3,
+      .product h3,
+      .report h3,
+      .faq h3 {
+        margin-bottom: 8px;
+        font-size: 21px;
+        line-height: 1.45;
+      }
+
+      .item p,
+      .product p,
+      .report p,
+      .return p,
+      .faq p {
+        margin-bottom: 0;
+        color: var(--muted);
+      }
+
+      .product {
+        min-height: 250px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .tag {
+        width: fit-content;
+        margin-bottom: 18px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        color: var(--leaf-dark);
+        background: var(--leaf-soft);
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .product:nth-child(2) .tag {
+        background: #e5f5fb;
+      }
+
+      .product:nth-child(3) .tag {
+        background: #fff0d4;
+      }
+
+      .note {
+        margin-top: 16px;
+        color: #75847d;
+        font-size: 13px;
+      }
+
+      .partners {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 34px;
+        align-items: start;
+      }
+
+      .list-cloud {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .list-cloud span {
+        padding: 9px 13px;
+        border: 1px solid rgba(30, 122, 66, 0.2);
+        border-radius: 999px;
+        background: var(--white);
+        color: var(--leaf-dark);
+        font-weight: 800;
+      }
+
+      .collab-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .collab-list li {
+        padding: 16px 18px;
+        border-radius: var(--radius);
+        background: rgba(255, 255, 255, 0.82);
+        border: 1px solid var(--line);
+        font-weight: 800;
+      }
+
+      .crowd {
+        color: var(--white);
+        background:
+          linear-gradient(110deg, rgba(15, 63, 43, 0.93), rgba(30, 122, 66, 0.88)),
+          url("assets/hero-tokachi-moringa.jpg") center/cover;
+      }
+
+      .crowd .kicker,
+      .crowd .lead {
+        color: #f4fbdc;
+      }
+
+      .return {
+        background: rgba(255, 255, 255, 0.12);
+        border-color: rgba(255, 255, 255, 0.28);
+      }
+
+      .return strong {
+        display: block;
+        font-size: 25px;
+        color: #ffe28f;
+      }
+
+      .return p {
+        color: rgba(255, 255, 255, 0.88);
+      }
+
+      .report {
+        display: flex;
+        gap: 15px;
+        align-items: flex-start;
+      }
+
+      .report-icon {
+        flex: 0 0 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: #f3c15c;
+        position: relative;
+      }
+
+      .report-icon::after {
+        content: "";
+        position: absolute;
+        width: 15px;
+        height: 15px;
+        border-radius: 100% 0 100% 0;
+        background: var(--leaf);
+        left: 12px;
+        top: 11px;
+        transform: rotate(-35deg);
+      }
+
+      .contact-layout {
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 38px;
+        align-items: start;
+      }
+
+      .form-panel {
+        padding: 26px;
+        box-shadow: var(--shadow);
+      }
+
+      form {
+        display: grid;
+        gap: 14px;
+      }
+
+      label {
+        display: grid;
+        gap: 6px;
+        color: var(--leaf-dark);
+        font-size: 13px;
+        font-weight: 900;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        min-height: 46px;
+        border: 1px solid rgba(23, 51, 41, 0.18);
+        border-radius: var(--radius);
+        padding: 11px 12px;
+        background: #fbfffb;
+        color: var(--ink);
+        font: inherit;
+      }
+
+      textarea {
+        min-height: 138px;
+        resize: vertical;
+      }
+
+      .footer {
+        padding: 34px 0;
+        color: rgba(255, 255, 255, 0.78);
+        background: var(--leaf-dark);
+      }
+
+      .footer-inner {
+        width: min(1120px, calc(100% - 44px));
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      @media (max-width: 960px) {
+        .menu-button {
+          display: inline-flex;
+        }
+
+        .nav {
+          flex-wrap: wrap;
+        }
+
+        .nav-links {
+          display: none;
+          width: 100%;
+          padding: 0 0 18px;
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .nav-links a {
+          padding: 10px 0;
+        }
+
+        .nav-cta {
+          text-align: center;
+        }
+
+        .menu-toggle:checked ~ .nav-links {
+          display: flex;
+        }
+
+        .split,
+        .partners,
+        .contact-layout {
+          grid-template-columns: 1fr;
+        }
+
+        .pill-grid,
+        .product-grid,
+        .report-grid,
+        .return-grid,
+        .faq-grid,
+        .message-band {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 640px) {
+        .hero {
+          min-height: 720px;
+        }
+
+        .hero-inner {
+          padding: 82px 0 64px;
+        }
+
+        .actions,
+        .button {
+          width: 100%;
+        }
+
+        .section {
+          padding: 66px 0;
+        }
+
+        .pill-grid,
+        .product-grid,
+        .report-grid,
+        .return-grid,
+        .faq-grid,
+        .message-band,
+        .collab-list {
+          grid-template-columns: 1fr;
+        }
+
+        .message-band div {
+          min-height: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav" aria-label="主要ナビゲーション">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>十勝モリンガプロジェクト</span>
+        </a>
+        <input class="menu-toggle" id="menu-toggle" type="checkbox" />
+        <label class="menu-button" for="menu-toggle" aria-label="メニューを開く">
+          <span aria-hidden="true"></span>
+        </label>
+        <div class="nav-links">
+          <a href="#about">プロジェクト</a>
+          <a href="#products">商品</a>
+          <a href="#moringa">モリンガとは</a>
+          <a href="#onsen">モール温泉</a>
+          <a href="#partners">共創</a>
+          <a href="#reports">活動報告</a>
+          <a class="nav-cta" href="#contact">お問い合わせ</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-label="ファーストビュー">
+        <img
+          class="hero-image"
+          src="assets/hero-tokachi-moringa.jpg"
+          alt="十勝の緑の大地とモリンガ、温泉の湯気、人々が歩く明るい風景"
+        />
+        <div class="hero-inner">
+          <div class="hero-content">
+            <span class="eyebrow">Tokachi Moringa Project</span>
+            <h1>十勝から、人の健康と地球の健康を育てる。</h1>
+            <p class="hero-lead">
+              モリンガ × モール温泉 × 十勝の自然で、地域の新しい価値を世界へ。
+            </p>
+            <div class="actions">
+              <a class="button primary" href="#products">商品を見る</a>
+              <a class="button green" href="#partners">プロジェクトに参加する</a>
+              <a class="button outline" href="#contact">協賛・連携のお問い合わせ</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt" id="about">
+        <div class="container">
+          <div class="split">
+            <div>
+              <span class="kicker">About</span>
+              <h2>十勝の大地から、未来の健康文化をつくる。</h2>
+              <p class="lead">
+                十勝モリンガプロジェクトは、栄養豊富な植物「モリンガ」を軸に、人の健康、地球環境、モール温泉、地域共創をつなぐプロジェクトです。
+              </p>
+              <p>
+                私たちは、単にモリンガ商品を販売するのではなく、十勝の自然資源を活かし、地域の人・企業・観光・農業が一緒に育つ仕組みをつくります。
+              </p>
+            </div>
+            <div class="message-band" aria-label="プロジェクトの全体メッセージ">
+              <div><strong>十勝の人を健康に。</strong></div>
+              <div><strong>地球環境に貢献を。</strong></div>
+              <div><strong>モール温泉を世界に。</strong></div>
+              <div><strong>地域で共創し活性化を。</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section sky" id="pillars">
+        <div class="container">
+          <div class="section-head">
+            <span class="kicker">Four Pillars</span>
+            <h2>人と自然がともに育つ、4つの柱。</h2>
+          </div>
+          <div class="pill-grid">
+            <article class="item">
+              <span class="number">1</span>
+              <h3>十勝の人を健康に</h3>
+              <p>モリンガ茶・モリンガパウダーを通じて、毎日の健康習慣を提案します。</p>
+            </article>
+            <article class="item">
+              <span class="number">2</span>
+              <h3>地球環境に貢献</h3>
+              <p>持続可能な栽培・資源循環・環境にやさしい商品づくりを目指します。</p>
+            </article>
+            <article class="item">
+              <span class="number">3</span>
+              <h3>モール温泉を世界に</h3>
+              <p>世界的にも希少なモール温泉と、モリンガを組み合わせた「十勝ウェルネス」を発信します。</p>
+            </article>
+            <article class="item">
+              <span class="number">4</span>
+              <h3>地域で共創し活性化</h3>
+              <p>農家、温泉施設、宿泊施設、飲食店、企業、住民と連携し、地域全体で価値を育てます。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt" id="products">
+        <div class="container">
+          <div class="split">
+            <div>
+              <span class="kicker">Products</span>
+              <h2>十勝ウェルネスを、日々の暮らしへ。</h2>
+              <p class="lead">
+                商品は現在、試作・商品化準備中です。温泉上がり、朝の一杯、旅のギフトに寄り添うラインを育てています。
+              </p>
+            </div>
+            <div class="photo">
+              <img
+                src="assets/moringa-tea-powder.jpg"
+                alt="モリンガの葉、モリンガパウダー、温かいお茶"
+              />
+            </div>
+          </div>
+          <div class="product-grid" style="margin-top: 34px">
+            <article class="product">
+              <span class="tag">予定商品</span>
+              <h3>十勝モリンガ茶</h3>
+              <p>毎日飲みやすい、やさしい健康茶。温泉上がりやリラックスタイムに。</p>
+            </article>
+            <article class="product">
+              <span class="tag">予定商品</span>
+              <h3>十勝モリンガパウダー</h3>
+              <p>ヨーグルト、スムージー、料理に加えやすい栄養補助パウダー。</p>
+            </article>
+            <article class="product">
+              <span class="tag">コラボ企画</span>
+              <h3>モール温泉コラボギフト</h3>
+              <p>モリンガ茶・モリンガパウダー・温泉関連商品を組み合わせた十勝ウェルネスギフト。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="moringa">
+        <div class="container">
+          <div class="section-head">
+            <span class="kicker">Moringa</span>
+            <h2>90種類以上の栄養素を含む、奇跡の木。</h2>
+            <p class="lead">
+              モリンガは、ビタミン、ミネラル、食物繊維、ポリフェノールなどを含む植物です。世界では健康食品や環境貢献植物として注目されています。
+            </p>
+            <p class="note">
+              ※本商品は医薬品ではありません。健康的な食生活をサポートする食品です。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section warm" id="onsen">
+        <div class="container">
+          <div class="split">
+            <div class="photo">
+              <img
+                src="assets/moor-onsen.jpg"
+                alt="琥珀色の湯と湯気が立つ自然に囲まれたモール温泉"
+              />
+            </div>
+            <div>
+              <span class="kicker">Moor Onsen</span>
+              <h2>外から温泉、内からモリンガ。</h2>
+              <p class="lead">
+                十勝川温泉のモール温泉は、植物由来の有機物を含む希少な温泉です。
+              </p>
+              <p>
+                私たちは、モール温泉の癒しとモリンガの栄養を組み合わせ、十勝ならではのウェルネス文化をつくります。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt" id="partners">
+        <div class="container">
+          <div class="partners">
+            <div>
+              <span class="kicker">Co-Creation</span>
+              <h2>共創パートナー募集</h2>
+              <p class="lead">
+                取扱、商品開発、販売連携、体験企画、協賛まで。十勝の価値を一緒に育てる仲間を募集しています。
+              </p>
+              <div class="list-cloud" aria-label="募集対象">
+                <span>農家</span>
+                <span>温泉施設</span>
+                <span>宿泊施設</span>
+                <span>飲食店</span>
+                <span>健康・美容事業者</span>
+                <span>地域企業</span>
+                <span>自治体・団体</span>
+                <span>応援してくれる個人</span>
+              </div>
+            </div>
+            <ul class="collab-list" aria-label="できる連携">
+              <li>モリンガ商品の取扱</li>
+              <li>温泉施設での販売</li>
+              <li>飲食メニュー開発</li>
+              <li>ギフト商品開発</li>
+              <li>イベント・体験企画</li>
+              <li>協賛・スポンサー</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section crowd" id="crowdfunding">
+        <div class="container">
+          <div class="section-head">
+            <span class="kicker">Crowdfunding</span>
+            <h2>十勝の未来を、一緒に育ててください。</h2>
+            <p class="lead">
+              試作、栽培、商品化、地域連携を進めるための応援導線です。クラウドファンディング公開時に詳細を掲載します。
+            </p>
+          </div>
+          <div class="return-grid">
+            <div class="return"><strong>3,000円</strong><p>応援サポーター</p></div>
+            <div class="return"><strong>10,000円</strong><p>モリンガ茶セット</p></div>
+            <div class="return"><strong>30,000円</strong><p>試作品モニターセット</p></div>
+            <div class="return"><strong>50,000円</strong><p>スポンサー掲載</p></div>
+            <div class="return"><strong>100,000円</strong><p>共創パートナー</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt" id="reports">
+        <div class="container">
+          <div class="section-head">
+            <span class="kicker">News</span>
+            <h2>お知らせ・活動報告</h2>
+            <p class="lead">
+              栽培から商品開発、イベント、クラファン進捗まで、プロジェクトの歩みを発信します。
+            </p>
+          </div>
+          <div class="report-grid">
+            <article class="report"><span class="report-icon"></span><div><h3>栽培の様子</h3><p>試験栽培やハウス栽培の進捗を共有。</p></div></article>
+            <article class="report"><span class="report-icon"></span><div><h3>商品開発の進捗</h3><p>お茶、パウダー、ギフトの開発状況。</p></div></article>
+            <article class="report"><span class="report-icon"></span><div><h3>イベント情報</h3><p>試飲会、体験会、地域イベントの案内。</p></div></article>
+            <article class="report"><span class="report-icon"></span><div><h3>協力企業紹介</h3><p>共創パートナーの取り組みを紹介。</p></div></article>
+            <article class="report"><span class="report-icon"></span><div><h3>クラファン進捗</h3><p>公開準備や応援状況をお知らせ。</p></div></article>
+            <article class="report"><span class="report-icon"></span><div><h3>モール温泉PR活動</h3><p>十勝ウェルネスの発信活動を掲載。</p></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section sky" id="faq">
+        <div class="container">
+          <div class="section-head">
+            <span class="kicker">FAQ</span>
+            <h2>よくある質問</h2>
+          </div>
+          <div class="faq-grid">
+            <article class="faq">
+              <h3>Q. モリンガは北海道で育つのですか？</h3>
+              <p>露地での越冬は難しいですが、ハウス栽培や夏季栽培で試験的に取り組む予定です。</p>
+            </article>
+            <article class="faq">
+              <h3>Q. 商品はいつ購入できますか？</h3>
+              <p>現在、試作・商品化準備中です。販売開始時期はHPやSNSでお知らせします。</p>
+            </article>
+            <article class="faq">
+              <h3>Q. 企業として協賛できますか？</h3>
+              <p>はい。協賛・商品開発・販売連携など、目的に合わせてご相談可能です。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt" id="contact">
+        <div class="container">
+          <div class="contact-layout">
+            <div>
+              <span class="kicker">Contact</span>
+              <h2>お問い合わせ</h2>
+              <p class="lead">
+                商品について、取扱希望、協賛・連携、取材、クラファンについてなど、お気軽にご連絡ください。
+              </p>
+              <div class="actions">
+                <a class="button green" href="mailto:info@example.com">メールで問い合わせる</a>
+                <a class="button dark-outline" href="#crowdfunding">クラファンを見る</a>
+              </div>
+            </div>
+            <div class="form-panel">
+              <form>
+                <label>
+                  名前
+                  <input type="text" name="name" autocomplete="name" />
+                </label>
+                <label>
+                  会社名
+                  <input type="text" name="company" autocomplete="organization" />
+                </label>
+                <label>
+                  メールアドレス
+                  <input type="email" name="email" autocomplete="email" />
+                </label>
+                <label>
+                  問い合わせ種別
+                  <select name="type">
+                    <option>商品について</option>
+                    <option>取扱希望</option>
+                    <option>協賛・連携</option>
+                    <option>取材</option>
+                    <option>クラファンについて</option>
+                  </select>
+                </label>
+                <label>
+                  内容
+                  <textarea name="message"></textarea>
+                </label>
+                <button class="button green" type="button">送信内容を確認する</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <strong>十勝モリンガプロジェクト</strong>
+        <span>人の健康と地球の健康をつなぎ、十勝の新しい価値を世界へ。</span>
+      </div>
+    </footer>
+  </body>
+</html>
